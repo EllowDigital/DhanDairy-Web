@@ -1,67 +1,73 @@
+<div align="center">
+
 # DhanDiary Web
 
-The web companion and download/promotion site for **DhanDiary**, the personal-finance app. The repository name is `DhanDairy-Web`; the product brand is written **DhanDiary**.
+**The web companion to DhanDiary.**
 
-## What this project contains
+Product information, download links and configured web services for the DhanDiary personal-finance app.
 
-- Public product and app information
-- Download links and platform availability settings
-- Responsive pages and shared UI components
-- Netlify Functions for server-side API endpoints, including statistics
-- Search/social metadata and analytics integrations configured by the site
-- A Vite-based frontend paired with Netlify Functions
+![React](https://img.shields.io/badge/React-2563EB?style=flat-square)
+![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=flat-square)
+![Vite](https://img.shields.io/badge/Vite-475569?style=flat-square)
+![Tailwind CSS](https://img.shields.io/badge/Tailwind%20CSS-0D9488?style=flat-square)
+![Netlify Functions](https://img.shields.io/badge/Netlify%20Functions-64748B?style=flat-square)
 
-The mobile app source is maintained separately in [EllowDigital/DhanDiary](https://github.com/EllowDigital/DhanDiary).
+[Overview](#overview) · [Quick start](#quick-start) · [Configuration](#configuration) · [Deployment](#deployment)
 
-## Technology stack
+</div>
 
-- React, TypeScript, and Vite
-- Tailwind CSS and reusable UI components
-- ESLint, Prettier, and TypeScript checks
-- Netlify configuration for hosting
+---
 
-## Local setup
+## Overview
 
-Requirements: Node.js and npm.
+- Product and download pages with platform availability settings
+- Responsive UI, social/search metadata and configured analytics
+- Server-side API endpoints, including statistics
+
+The repository is named `DhanDairy-Web`; the product brand is **DhanDiary**.
+
+## Quick start
+
+**Requirements:** Node.js 18.18+ · npm 9+.
 
 ```bash
 git clone https://github.com/EllowDigital/DhanDairy-Web.git
 cd DhanDairy-Web
+git switch dev
 npm ci
 npm run dev
 ```
 
-Use the local URL printed by Vite to review the site.
+Open the local development URL printed in the terminal.
 
-## Quality checks and build
+## Developer commands
 
-```bash
-npm run check
-npm run build
-npm run preview
-```
+| Command | Purpose |
+| :--- | :--- |
+| `npm run check` | Run configured project checks |
+| `npm run build` | Build for production |
+| `npm run preview` | Preview build |
 
-`npm run check` runs the configured formatting, lint, and type checks. Check `package.json` before relying on a command in a new environment.
+See [package.json](package.json) for all scripts and dependencies. Work on `dev` and open a pull request into `main`.
 
 ## Configuration
 
-Review `.env.example` and `.env.local.template` for the configuration expected by the current version. Keep environment-specific settings in your local environment or hosting dashboard.
+Use `.env.example` and `.env.local.template` as configuration references. Keep private credentials server-side and authorize privileged requests on the server.
 
-- Values prefixed with `VITE_` are included in browser-side output and are not secret.
-- Only public URLs and public client configuration belong in the frontend environment.
-- Do not add private API keys, database passwords, admin keys, or server credentials to a `VITE_*` variable.
-- If a backend or administrative endpoint is configured, enforce authorization on the server; hiding a button in the UI is not access control.
-- **Known security blocker:** the legacy stats client reads `VITE_ADMIN_API_KEY`, which cannot safely protect admin endpoints because Vite exposes `VITE_*` values to visitors. See [security issue #1](https://github.com/EllowDigital/DhanDairy-Web/issues/1). Do not configure or depend on a frontend-shipped admin key; use server-validated user/session authentication before enabling privileged statistics.
-- Do not use real financial records for screenshots or test fixtures.
+> **Security blocker:** the legacy statistics client reads `VITE_ADMIN_API_KEY`, which is exposed in the browser bundle. Do not use a frontend admin key for authorization. See [security issue #1](https://github.com/EllowDigital/DhanDairy-Web/issues/1); use server-validated user/session authentication before enabling privileged statistics. Do not use real financial data for testing.
 
 ## Deployment
 
-The project includes Netlify configuration and serverless functions. Confirm the configured site, frontend build/output, function deployment, canonical domain, download URLs, analytics consent/disclosure, and environment variables before deploying.
+Verify Netlify build and function deployment, canonical domain, download links, configured tags, consent and privacy disclosures. Do not publish user data or credentials.
 
-## Privacy and security
+## Contributing & license
 
-The site includes analytics configuration. Review the active tags and endpoints and make sure the privacy notice matches what is actually enabled. Report security concerns privately to the maintainer; do not publish credentials or real user data in issues.
+Keep changes focused and include validation results. Follow [Contributing](CONTRIBUTING.md) and [Security](SECURITY.md); report vulnerabilities privately rather than exposing credentials or personal data.
 
-## License
+See [LICENSE](LICENSE). Product branding, assets and project-specific code are not granted for open-source reuse unless expressly authorized; third-party dependencies retain their own licenses.
 
-See [LICENSE](LICENSE). No open-source reuse of product branding, assets, or project-specific code is granted by this repository unless the relevant rights holder expressly authorizes it. Third-party dependencies remain subject to their own licenses.
+---
+
+<div align="center">
+<sub>Developed by <a href="https://github.com/EllowDigital">EllowDigital</a> · <a href="https://github.com/EllowDigital/DhanDairy-Web/issues">Project issues</a></sub>
+</div>
