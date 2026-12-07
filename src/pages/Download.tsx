@@ -1,5 +1,5 @@
 import { motion, useScroll, useTransform } from "framer-motion";
-import { useRef, useState, useEffect, useCallback } from "react";
+import { useRef, useCallback } from "react";
 import {
   ExternalLink,
   Smartphone,
@@ -246,11 +246,11 @@ const faqs = [
   },
   {
     q: "Is my data safe?",
-    a: "Absolutely. Your data is stored locally on your device. We don't collect, share, or sell your personal information.",
+    a: "DhanDiary stores records locally and has optional online integrations. Review the privacy policy and security status before enabling online features.",
   },
   {
     q: "Does it work offline?",
-    a: "Yes! DhanDiary is designed to work fully offline. All your data is stored locally and syncs when you're back online.",
+    a: "DhanDiary supports offline record keeping. Cloud synchronization is subject to configuration and ongoing security review.",
   },
   {
     q: "Is it available on iOS?",
@@ -260,17 +260,12 @@ const faqs = [
 
 const PACKAGE_NAME = "com.ellowdigital.dhandiary";
 
-const useIsAndroid = () => {
-  const [isAndroid, setIsAndroid] = useState(false);
-  useEffect(() => {
-    setIsAndroid(/android/i.test(navigator.userAgent));
-  }, []);
-  return isAndroid;
-};
+const isAndroidDevice = () =>
+  typeof navigator !== "undefined" && /android/i.test(navigator.userAgent);
 
 const DownloadPage = () => {
   const heroRef = useRef<HTMLElement>(null);
-  const isAndroid = useIsAndroid();
+  const isAndroid = isAndroidDevice();
   const { toast } = useToast();
   const { scrollYProgress } = useScroll({
     target: heroRef,
@@ -298,7 +293,7 @@ const DownloadPage = () => {
     window.addEventListener("blur", handleBlur);
 
     window.location.href = `intent://#Intent;package=${PACKAGE_NAME};scheme=dhandiary;launchFlags=0x10000000;S.browser_fallback_url=https://dhandiary.netlify.app/download;end`;
-  }, []);
+  }, [toast]);
 
   return (
     <Layout>
