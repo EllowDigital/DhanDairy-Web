@@ -3,7 +3,11 @@
  * Production-grade security for admin-only endpoints
  */
 
-import type { HandlerEvent, HandlerContext, HandlerResponse } from "@netlify/functions";
+import type {
+  HandlerEvent,
+  HandlerContext,
+  HandlerResponse,
+} from "@netlify/functions";
 
 // =====================================================
 // TYPES
@@ -222,7 +226,11 @@ export async function runMiddleware(
   event: HandlerEvent,
   context: HandlerContext,
   middlewares: MiddlewareFunction[],
-): Promise<{ success: boolean; ctx?: MiddlewareContext; response?: HandlerResponse }> {
+): Promise<{
+  success: boolean;
+  ctx?: MiddlewareContext;
+  response?: HandlerResponse;
+}> {
   const ctx: MiddlewareContext = { event, context };
 
   for (const middleware of middlewares) {

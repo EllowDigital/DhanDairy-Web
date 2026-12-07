@@ -1,7 +1,7 @@
 ---
 name: Bug report
 about: Report a reproducible website issue
-title: ''
+title: ""
 labels: bug
 ---
 

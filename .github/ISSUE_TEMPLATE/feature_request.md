@@ -1,7 +1,7 @@
 ---
 name: Feature request
 about: Propose a website improvement
-title: ''
+title: ""
 labels: enhancement
 ---
 
