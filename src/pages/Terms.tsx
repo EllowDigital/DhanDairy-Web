@@ -62,8 +62,8 @@ const sections = [
         </p>
         <ul className="list-disc list-inside space-y-1.5 sm:space-y-2 mt-2 sm:mt-3">
           <li>
-            Reverse engineer, decompile, or extract source code except where
-            permitted by law.
+            Reverse engineer, decompile, or extract proprietary components except
+            where permitted by law or the applicable license.
           </li>
           <li>Upload malicious code, automated scripts, or excessive data.</li>
           <li>
@@ -94,8 +94,9 @@ const sections = [
     content: (
       <p>
         All logos, trademarks, code, and content provided by EllowDigital remain
-        our property. You retain ownership of the content you input into the
-        service.
+        our property or the property of their respective rights holders. Nothing
+        in these terms restricts rights granted by the MIT license for the
+        open-source code. You retain ownership of your content.
       </p>
     ),
   },

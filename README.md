@@ -2,33 +2,34 @@
 
 # DhanDiary Web
 
-**The web companion to DhanDiary.**
+**The official web companion to DhanDiary.**
 
-Product information, download links and configured web services for the DhanDiary personal-finance app.
+Product information, downloads, support and documentation for the offline-first personal finance app.
 
-![React](https://img.shields.io/badge/React-2563EB?style=flat-square)
+[![Website](https://img.shields.io/badge/Website-DhanDiary-2563EB?style=for-the-badge)](https://dhandiary.netlify.app/)
+[![Mobile app](https://img.shields.io/badge/Mobile%20app-GitHub-24292f?style=for-the-badge)](https://github.com/EllowDigital/DhanDiary)
+
+![MIT](https://img.shields.io/badge/License-MIT-blue?style=flat-square)
+![React](https://img.shields.io/badge/React-18-61DAFB?style=flat-square)
 ![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=flat-square)
-![Vite](https://img.shields.io/badge/Vite-475569?style=flat-square)
-![Tailwind CSS](https://img.shields.io/badge/Tailwind%20CSS-0D9488?style=flat-square)
-![Netlify Functions](https://img.shields.io/badge/Netlify%20Functions-64748B?style=flat-square)
+![Vite](https://img.shields.io/badge/Vite-646CFF?style=flat-square)
+![Netlify](https://img.shields.io/badge/Netlify-00AD9F?style=flat-square)
 
-[Overview](#overview) · [Quick start](#quick-start) · [Configuration](#configuration) · [Deployment](#deployment)
+[Overview](#overview) · [Development](#development) · [Security](#security) · [Contributing](#contributing)
 
 </div>
 
----
-
 ## Overview
 
-- Product and download pages with platform availability settings
-- Responsive UI, social/search metadata and configured analytics
-- Server-side API endpoints, including statistics
+- Product pages, Android downloads, release information and support resources.
+- Responsive React UI, search metadata and configured analytics.
+- Netlify Functions for statistics; privileged statistics are unavailable until secure authorization is implemented.
 
-The repository is named `DhanDairy-Web`; the product brand is **DhanDiary**.
+The repository name is `DhanDairy-Web`; the product name is **DhanDiary**. The mobile application is maintained separately in [DhanDiary](https://github.com/EllowDigital/DhanDiary).
 
-## Quick start
+## Development
 
-**Requirements:** Node.js 18.18+ · npm 9+.
+Use Node.js 22 and npm. Start with the public website only; no production services are necessary.
 
 ```bash
 git clone https://github.com/EllowDigital/DhanDairy-Web.git
@@ -38,36 +39,26 @@ npm ci
 npm run dev
 ```
 
-Open the local development URL printed in the terminal.
+- `npm run check`: formatting, lint and TypeScript.
+- `npm run build`: production build.
+- `npm run preview`: preview the compiled frontend.
 
-## Developer commands
+The frontend is in `src/`, static assets in `public/`, and server functions in `netlify/functions/`. Use the sample environment templates for local configuration and synthetic data.
 
-| Command | Purpose |
-| :--- | :--- |
-| `npm run check` | Run configured project checks |
-| `npm run build` | Build for production |
-| `npm run preview` | Preview build |
+## Security
 
-See [package.json](package.json) for all scripts and dependencies. Work on `dev` and open a pull request into `main`.
+Treat browser code and all `VITE_*` variables as public. Never put database credentials or admin secrets in frontend configuration. The legacy browser-key statistics flow is disabled pending authenticated, authorized backend access. See [issue #1](https://github.com/EllowDigital/DhanDairy-Web/issues/1), [security policy](SECURITY.md) and [release checklist](docs/RELEASE.md).
 
-## Configuration
+Review historical credentials and rotate exposed keys through the service provider. Public source does not grant access to production systems or personal financial records.
 
-Use `.env.example` and `.env.local.template` as configuration references. Keep private credentials server-side and authorize privileged requests on the server.
+## Contributing
 
-> **Security blocker:** the legacy statistics client reads `VITE_ADMIN_API_KEY`, which is exposed in the browser bundle. Do not use a frontend admin key for authorization. See [security issue #1](https://github.com/EllowDigital/DhanDairy-Web/issues/1); use server-validated user/session authentication before enabling privileged statistics. Do not use real financial data for testing.
+Use `dev` for development and `main` for reviewed releases. Read [CONTRIBUTING.md](CONTRIBUTING.md), [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) and [ROADMAP.md](ROADMAP.md).
 
-## Deployment
+## License
 
-Verify Netlify build and function deployment, canonical domain, download links, configured tags, consent and privacy disclosures. Do not publish user data or credentials.
-
-## Contributing & license
-
-Keep changes focused and include validation results. Follow [Contributing](CONTRIBUTING.md) and [Security](SECURITY.md); report vulnerabilities privately rather than exposing credentials or personal data.
-
-See [LICENSE](LICENSE). Product branding, assets and project-specific code are not granted for open-source reuse unless expressly authorized; third-party dependencies retain their own licenses.
-
----
+EllowDigital-owned project code is released under the [MIT License](LICENSE). Third-party assets and dependencies retain their applicable licenses. Official trademarks, branding and hosted services are not granted by the source code license. See [NOTICE.md](NOTICE.md).
 
 <div align="center">
-<sub>Developed by <a href="https://github.com/EllowDigital">EllowDigital</a> · <a href="https://github.com/EllowDigital/DhanDairy-Web/issues">Project issues</a></sub>
+<sub>Maintained by <a href="https://github.com/EllowDigital">EllowDigital</a></sub>
 </div>

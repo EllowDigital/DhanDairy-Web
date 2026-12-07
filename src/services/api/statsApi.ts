@@ -20,10 +20,6 @@ import type {
 
 const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || "/.netlify/functions";
 
-const getAuthToken = (): string => {
-  // Get from environment or secure storage
-  return import.meta.env.VITE_ADMIN_API_KEY || "";
-};
 
 // =====================================================
 // FETCH WRAPPER
@@ -45,7 +41,6 @@ async function fetchStats<T>(
     method: "GET",
     headers: {
       "Content-Type": "application/json",
-      Authorization: `Bearer ${getAuthToken()}`,
     },
   });
 

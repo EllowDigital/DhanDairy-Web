@@ -3,7 +3,7 @@
  * Production-grade security for admin-only endpoints
  */
 
-import type { HandlerEvent, HandlerContext } from "@netlify/functions";
+import type { HandlerEvent, HandlerContext, HandlerResponse } from "@netlify/functions";
 
 // =====================================================
 // TYPES
@@ -20,100 +20,13 @@ export interface AuthResult {
 // ADMIN AUTHENTICATION
 // =====================================================
 
-/**
- * Validates admin access token
- * In production, this should validate JWT tokens or API keys
- */
-export function validateAdminAuth(event: HandlerEvent): AuthResult {
-  const authHeader = event.headers.authorization || event.headers.Authorization;
-
-  if (!authHeader) {
-    return {
-      authorized: false,
-      error: "Missing authorization header",
-    };
-  }
-
-  // Extract token
-  const token = authHeader.startsWith("Bearer ")
-    ? authHeader.substring(7)
-    : authHeader;
-
-  // Validate against admin API key
-  const ADMIN_API_KEY = process.env.ADMIN_API_KEY;
-
-  if (!ADMIN_API_KEY) {
-    console.error("ADMIN_API_KEY environment variable not set");
-    return {
-      authorized: false,
-      error: "Server configuration error",
-    };
-  }
-
-  if (token !== ADMIN_API_KEY) {
-    return {
-      authorized: false,
-      error: "Invalid credentials",
-    };
-  }
-
+/** Privileged statistics fail closed until verified administrator auth exists. */
+export function validateAdminAuth(_event: HandlerEvent): AuthResult {
   return {
-    authorized: true,
-    role: "admin",
+    authorized: false,
+    error: "Statistics are unavailable pending security review",
   };
 }
-
-/**
- * Alternative: JWT-based authentication (for future implementation)
- * Uncomment and install 'jsonwebtoken' package if using JWT
- */
-/*
-import jwt from 'jsonwebtoken';
-
-export function validateJWT(event: HandlerEvent): AuthResult {
-  const authHeader = event.headers.authorization || event.headers.Authorization;
-
-  if (!authHeader) {
-    return {
-      authorized: false,
-      error: 'Missing authorization header',
-    };
-  }
-
-  const token = authHeader.startsWith('Bearer ')
-    ? authHeader.substring(7)
-    : authHeader;
-
-  try {
-    const JWT_SECRET = process.env.JWT_SECRET;
-    
-    if (!JWT_SECRET) {
-      throw new Error('JWT_SECRET not configured');
-    }
-
-    const decoded = jwt.verify(token, JWT_SECRET) as any;
-
-    // Check for admin role
-    if (decoded.role !== 'admin') {
-      return {
-        authorized: false,
-        error: 'Insufficient permissions',
-      };
-    }
-
-    return {
-      authorized: true,
-      userId: decoded.userId,
-      role: decoded.role,
-    };
-  } catch (error) {
-    return {
-      authorized: false,
-      error: 'Invalid or expired token',
-    };
-  }
-}
-*/
 
 // =====================================================
 // REQUEST VALIDATION
@@ -299,7 +212,7 @@ export interface MiddlewareContext {
 
 export type MiddlewareFunction = (ctx: MiddlewareContext) => Promise<{
   continue: boolean;
-  response?: Response;
+  response?: HandlerResponse;
 }>;
 
 /**
@@ -309,7 +222,7 @@ export async function runMiddleware(
   event: HandlerEvent,
   context: HandlerContext,
   middlewares: MiddlewareFunction[],
-): Promise<{ success: boolean; ctx?: MiddlewareContext; response?: Response }> {
+): Promise<{ success: boolean; ctx?: MiddlewareContext; response?: HandlerResponse }> {
   const ctx: MiddlewareContext = { event, context };
 
   for (const middleware of middlewares) {
@@ -333,8 +246,11 @@ export const authMiddleware: MiddlewareFunction = async (ctx) => {
     return {
       continue: false,
       response: {
-        statusCode: 401,
-        headers: getCorsHeaders(ctx.event.headers.origin),
+        statusCode: 503,
+        headers: {
+          ...getCorsHeaders(ctx.event.headers.origin),
+          "Cache-Control": "no-store",
+        },
         body: JSON.stringify({
           success: false,
           error: auth.error || "Unauthorized",
