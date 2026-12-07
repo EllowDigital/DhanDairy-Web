@@ -33,8 +33,7 @@ const sections = [
     content: (
       <>
         <p className="font-medium text-foreground">
-          For official hosted services and materials not covered by an
-          open-source license, you may NOT:
+          These restrictions apply only to non-open-source materials:
         </p>
         <ul className="list-disc list-inside space-y-1.5 sm:space-y-2 mt-2 sm:mt-3">
           <li>Rent, lease, sell, sublicense, or redistribute the software.</li>
@@ -169,10 +168,8 @@ const Eula = () => {
                   DhanDiary — End User License Agreement (EULA)
                 </h2>
                 <p className="text-muted-foreground text-sm sm:text-base leading-relaxed">
-                  This EULA is a legal agreement between you and EllowDigital
-                  governing the official distribution and hosted services. Nothing
-                  in this EULA limits rights granted by the MIT license for the
-                  open-source code.
+                  These terms govern official distribution and hosted services.
+                  They do not limit rights granted by the MIT license.
                 </p>
               </div>
             </AnimatedSection>
